@@ -54,7 +54,40 @@
     .top-gif-area img.hidden {
       display: none;
     }
+.thinking-dots {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+      height: 20px;
+    }
 
+    .thinking-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--muted);
+      animation: pulse-dot 1.2s infinite ease-in-out;
+    }
+
+    .thinking-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .thinking-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes pulse-dot {
+      0%, 80%, 100% {
+        opacity: 0.25;
+        transform: translateY(0);
+      }
+      40% {
+        opacity: 1;
+        transform: translateY(-3px);
+      }
+    }
+    
     /* Area messaggi stile chat */
     .chat-container {
       flex: 1;
