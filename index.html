@@ -230,6 +230,46 @@
       gifHeader.style.display = "flex";
     });
 
+function createThinkingElement() {
+      const bubble = document.createElement("div");
+      bubble.className = "message assistant thinking";
+
+      const dots = document.createElement("div");
+      dots.className = "thinking-dots";
+      dots.setAttribute("aria-label", "Sto pensando");
+      dots.innerHTML = "<span></span><span></span><span></span>";
+
+      bubble.appendChild(dots);
+      chatContainer.appendChild(bubble);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+      return bubble;
+}
+
+    const THINKING_DELAY_MS = 2000; // 2 seconds
+
+    chatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const domanda = questionInput.value.trim();
+      if (!domanda) return;
+
+      // Mostra la domanda nella chat
+      appendMessage(domanda, "user");
+
+      // Svuota la casella di testo
+      questionInput.value = "";
+
+      // Mostra subito l'indicatore "sto pensando"
+      const thinkingBubble = createThinkingElement();
+
+      // Dopo il ritardo, calcola la risposta e sostituisce il bubble di attesa
+      setTimeout(() => {
+        const risposta = gestisciDomanda(domanda);
+        thinkingBubble.remove();
+        appendMessage(risposta, "assistant");
+      }, THINKING_DELAY_MS);
+    });
+
+    
     function appendMessage(text, sender) {
       const bubble = document.createElement("div");
       bubble.className = `message ${sender}`;
