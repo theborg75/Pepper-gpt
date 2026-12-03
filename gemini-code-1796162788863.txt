@@ -1,0 +1,79 @@
+================================================================================
+CHAT: Finto bot AI su GitHub Pages
+================================================================================
+
+[UTENTE]
+Vorrei realizzare, a solo scopo ricreativo con gli amici, un sito web
+Mi basta che duri un mese
+Dovrebbe fingere di essere un chat bot ai, ma ad ogni domanda dovrebbe semplice prendere una frase già fatta fatta tra un elenco che fornirei io. A caso andrebbe gia bene, se poi ci fosse un minimo di esame della domanda anche meglio.
+Da dove inizieresti?
+Per esempio, un amico ha fatto qualcosa di simile su github.io
+
+[ASSISTENTE]
+È un’idea divertentissima per cazzeggiare con gli amici! Non serve nulla di complicato né di costoso: basta un sito statico (solo HTML, CSS e JavaScript), gratis e senza bisogno di un server vero e proprio. Il fatto che il tuo amico abbia già usato GitHub Pages (github.io) è una conferma ottima: è perfetto per questo scopo, gratuito e resta online quanto vuoi.
+
+--- Da dove partire ---
+1. Preparare il “cervello” finto (le risposte): scrivi una lista di frasi pronte, magari divise per mood o argomento (es. risposte vaghe, battute, frasi filosofiche assurde, risposte sul cibo, ecc.).
+2. Creare l’interfaccia chat: una pagina singola (index.html) con una finestra messaggi, un campo di testo e un bottone "Invia", più un piccolo ritardo finto di 1-2 secondi con "Sta scrivendo..." per rendere la presa in giro più credibile.
+3. Pubblicare su GitHub Pages: carichi i file in un repository pubblico su GitHub e attivi Pages nelle impostazioni; in un paio di minuti hai il link tuonome.github.io/nome-progetto da condividere nel gruppo.
+
+--- Dal “completamente a caso” a un minimo di esame della domanda ---
+- Livello 1 – Casuale puro: ignora cosa scrive l’utente e pesca una frase a caso dall’array. Già così fa ridere se le frasi sono ben scritte.
+- Livello 2 – Parole chiave (molto facile): controlli se nel messaggio compaiono certe parole (es. amore, pizza, esame, domani, soldi) e peschi da una lista dedicata a quel tema. Se non trova nulla, ripiega sulle risposte generiche.
+- Livello 3 – Piccoli trucchi da “finta AI”: puoi aggiungere qualche risposta che finge di aver capito benissimo (es. "Analizzando la tua richiesta ho calcolato una probabilità del 73,4% che tu abbia ragione, ma non te lo spiego"), oppure usare il nome o una parola presa proprio dalla domanda dell’utente per inserirla nella risposta.
+
+--- Esempio base in JavaScript ---
+const rispostePerTema = {
+  pizza: ["Se ha l'ananas non ti parlo più.", "Risposta breve: sì. Risposta lunga: sempre sì."],
+  lavoro: ["Hai provato a spegnere e riaccendere la tua motivazione?"]
+};
+
+const generiche = [
+  "Bella domanda, ma oggi non ho voglia di pensarci.",
+  "Secondo i miei calcoli avanzati, forse."
+];
+
+function rispondi(testoUtente) {
+  const testo = testoUtente.toLowerCase();
+
+  for (const parola in rispostePerTema) {
+    if (testo.includes(parola)) {
+      const lista = rispostePerTema[parola];
+      return lista[Math.floor(Math.random() * lista.length)];
+    }
+  }
+
+  return generiche[Math.floor(Math.random() * generiche.length)];
+}
+
+--- Consigli pratici ---
+- Non serve cancellarlo dopo un mese: su GitHub Pages resta lì senza costi, al massimo lo lasci archiviato quando vi siete stancati.
+- Zero dati sensibili: dato che è un giochino tra amici, non fate inserire password o informazioni reali.
+
+--------------------------------------------------------------------------------
+
+[UTENTE]
+Vorrei per prima cosa capire cosa devo fare su github pages.
+Devo iscrivermi in qualche modo, c'è una url esatta da cui partire?
+
+[ASSISTENTE]
+Sì, devi creare un account gratuito su GitHub (se non ne hai già uno) e partire da github.com. GitHub Pages è la funzione integrata di GitHub per pubblicare siti statici: non serve un abbonamento a pagamento né una registrazione separata a "GitHub Pages".
+
+--- Da dove iniziare e come iscriversi ---
+1. Vai su https://github.com e clicca su Sign up per creare il tuo account gratuito.
+2. Verifica l’email e completa la configurazione iniziale (puoi saltare i passaggi facoltativi).
+3. Una volta dentro la tua home su github.com, sei pronto a creare il tuo primo repository (una specie di cartella online per i file del sito).
+
+--- Cosa fare esattamente per attivare GitHub Pages ---
+1. Clicca sul pulsante + in alto a destra (o New repository / Create repository) e dai un nome al progetto, per esempio finto-bot (meglio minuscolo e senza spazi).
+2. Lascia il repository Public (necessario per GitHub Pages gratuito) e crea il repository.
+3. Carica il file del sito (almeno un file chiamato index.html, anche provvisorio) tramite l’opzione uploading an existing file.
+4. Vai nella scheda Settings del repository, poi nel menu laterale sinistro clicca su Pages.
+5. Nella sezione Build and deployment (o Source), imposta il branch principale (di solito main) e la cartella / (root), poi clicca su Save.
+
+--- Che indirizzo (URL) otterrai ---
+Dopo qualche istante (di solito da pochi secondi a un paio di minuti), GitHub pubblicherà il sito a un indirizzo del tipo:
+- https://TUO-USERNAME.github.io/NOME-REPOSITORY/
+  (per esempio: https://marco123.github.io/finto-bot/)
+
+Se invece chiami il repository esattamente TUO-USERNAME.github.io, l’indirizzo sarà direttamente https://TUO-USERNAME.github.io/.
