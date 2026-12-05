@@ -1,0 +1,35 @@
+{
+  "regole": [
+    {
+      "paroleChiave": ["ciao", "buongiorno", "ehi"],
+      "risposte": [
+        [
+          { "type": "text", "content": "Ehi! Tutto bene?" },
+          { "type": "gif", "src": "gif/ciao.gif", "alt": "Saluto" }
+        ],
+        [
+          { "type": "text", "content": "Ciao! Che si dice?" }
+        ]
+      ]
+    },
+    {
+      "paroleChiave": ["caffe", "caffè", "pausa"],
+      "risposte": [
+        [
+          { "type": "text", "content": "Hai detto caffè?!" },
+          { "type": "text", "content": "Mi hai già conquistato." },
+          { "type": "gif", "src": "gif/caffe.gif", "alt": "Caffè" }
+        ]
+      ]
+    }
+  ],
+  "fallback": [
+    [
+      { "type": "text", "content": "Non saprei cosa dirti..." },
+      { "type": "gif", "src": "gif/confuso.gif", "alt": "Confuso" }
+    ],
+    [
+      { "type": "text", "content": "Mmm... riprova con altre parole!" }
+    ]
+  ]
+}
