@@ -19,7 +19,8 @@
     ],
     "notte": [
       [
-        { "type": "text", "content": "Ancora sveglio a quest'ora?" }
+        { "type": "text", "content": "Cosa fai sveglio a quest'ora brutto canazzo, chatti con le milfone ?" },
+        { "type": "gif", "src": "gif/doraemon.gif", "alt": "Saluto" }
       ]
     ],
     "generici": [
@@ -50,11 +51,22 @@
           { "type": "gif", "src": "gif/becchini.gif", "alt": "Caffè" }
         ]
       ]
+    },
+    {
+      "paroleChiave": ["amore", "consigli", "natura"],
+      "risposte": [
+        [
+          { "type": "text", "content": "A proposito, un elegante consiglio di amore" },
+          { "type": "text", "content": "Direttamente dalle meraviglie della natura" },
+          { "type": "gif", "src": "gif/ippo.gif", "ippo": "Caffè" }
+        ]
+      ]
     }
   ],
   "fallback": [
     [
       { "type": "text", "content": "Non saprei cosa dirti..." },
+      { "type": "text", "content": "Anzi si:" },
       { "type": "gif", "src": "gif/topocaz.gif", "alt": "Confuso" }
     ],
     [
