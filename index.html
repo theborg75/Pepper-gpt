@@ -278,16 +278,63 @@ const gifList = [
   "gif/doraemon.gif"
 ];
 
-function gestisciDomanda(domanda) {
-  // Esempio provvisorio: risponde con una GIF casuale
-  const randomGif = gifList[Math.floor(Math.random() * gifList.length)];
-  return {
-    type: "gif",
-    src: randomGif,
-    alt: "Reazione del bot"
-  };
+let db = { regole: [], fallback: [] };
+
+// Carica db.json all'avvio
+async function caricaDatabase() {
+  try {
+    const response = await fetch("db.json");
+    if (!response.ok) {
+      throw new Error(`Errore HTTP: ${response.status}`);
+    }
+    db = await response.json();
+  } catch (err) {
+    console.error("Impossibile caricare db.json:", err);
+  }
 }
 
+function scegliCasuale(lista) {
+  return lista[Math.floor(Math.random() * lista.length)];
+}
+
+function gestisciDomanda(domanda) {
+  const testoNormalizzato = domanda.toLowerCase();
+
+  // Cerca la prima regola che contiene almeno una parola chiave
+  const regolaTrovata = db.regole.find((regola) =>
+    regola.paroleChiave.some((parola) =>
+      testoNormalizzato.includes(parola.toLowerCase())
+    )
+  );
+
+  if (regolaTrovata && regolaTrovata.risposte.length > 0) {
+    return scegliCasuale(regolaTrovata.risposte);
+  }
+
+  if (db.fallback.length > 0) {
+    return scegliCasuale(db.fallback);
+  }
+
+  return [{ type: "text", content: "Database vuoto!" }];
+}
+
+// Avvia il caricamento appena parte la pagina
+caricaDatabase();
+
+
+function inviaRisposte(risposte, sender = "bot", delayMs = 600) {
+  risposte.forEach((msg, index) => {
+    setTimeout(() => {
+      appendMessage(msg, sender);
+    }, index * delayMs);
+  });
+}
+
+// Uso:
+const risposte = gestisciDomanda(domanda);
+inviaRisposte(risposte, "bot", 700);
+
+    
 function appendMessage(payload, sender) {
   const bubble = document.createElement("div");
   bubble.className = `message ${sender}`;
@@ -322,8 +369,8 @@ function appendMessage(payload, sender) {
       questionInput.value = "";
 
       // Passa la domanda alla funzione e mostra la risposta
-      const risposta = gestisciDomanda(domanda);
-      appendMessage(risposta, "assistant");
+      const risposte = gestisciDomanda(domanda);
+       inviaRisposte(risposte, "bot", 600);
     });
   </script>
 </body>
