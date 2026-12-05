@@ -1,4 +1,33 @@
 {
+  "saluti": {
+    "mattina": [
+      [
+        { "type": "text", "content": "Buongiorno! Caffè già preso?" },
+        { "type": "gif", "src": "gif/buongiorno.gif", "alt": "Buongiorno" }
+      ]
+    ],
+    "pomeriggio": [
+      [
+        { "type": "text", "content": "Buon pomeriggio! Come va la giornata?" }
+      ]
+    ],
+    "sera": [
+      [
+        { "type": "text", "content": "Buonasera! Modalità relax attivata?" },
+        { "type": "gif", "src": "gif/sera.gif", "alt": "Buonasera" }
+      ]
+    ],
+    "notte": [
+      [
+        { "type": "text", "content": "Ancora sveglio a quest'ora?" }
+      ]
+    ],
+    "generici": [
+      [
+        { "type": "text", "content": "Ehi, bentornato! Scrivi pure qualcosa." }
+      ]
+    ]
+  },
   "regole": [
     {
       "paroleChiave": ["ciao", "buongiorno", "ehi"],
