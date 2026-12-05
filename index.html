@@ -300,6 +300,44 @@ function gestisciDomanda(domanda) {
 caricaDatabase();
 
 
+function getFasciaOraria(ora = new Date().getHours()) {
+  if (ora >= 6 && ora < 12) return "mattina";
+  if (ora >= 12 && ora < 18) return "pomeriggio";
+  if (ora >= 18 && ora < 23) return "sera";
+  return "notte";
+}
+
+function scegliSalutoIniziale() {
+  const saluti = db.saluti;
+  if (!saluti) return [];
+
+  const fascia = getFasciaOraria();
+  const candidatiFascia = saluti[fascia] || [];
+  const candidatiGenerici = saluti.generici || [];
+
+  // Esempio: 70% probabilità di usare la fascia oraria, 30% un saluto generico
+  if (candidatiFascia.length > 0 && (candidatiGenerici.length === 0 || Math.random() < 0.7)) {
+    return scegliCasuale(candidatiFascia);
+  }
+
+  if (candidatiGenerici.length > 0) {
+    return scegliCasuale(candidatiGenerici);
+  }
+
+  return [];
+}
+
+async function avviaChat() {
+  await caricaDatabase();
+  const saluto = scegliSalutoIniziale();
+  if (saluto.length > 0) {
+    inviaRisposte(saluto, "assistant", 600);
+  }
+}
+
+avviaChat();
+
+    
 function inviaRisposte(risposte, sender = "assistant", delayMs = 600) {
   risposte.forEach((msg, index) => {
     setTimeout(() => {
