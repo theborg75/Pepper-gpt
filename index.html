@@ -269,24 +269,44 @@ function createThinkingElement() {
       }, THINKING_DELAY_MS);
     });
 
-    
-    function appendMessage(text, sender) {
-      const bubble = document.createElement("div");
-      bubble.className = `message ${sender}`;
-      bubble.textContent = text;
-      chatContainer.appendChild(bubble);
-      chatContainer.scrollTop = chatContainer.scrollHeight;
-    }
 
-    /**
-     * Funzione dedicata alla gestione della domanda.
-     * Riceve il testo inserito dall'utente e restituisce la risposta.
-     * Per ora restituisce "todo".
-     */
-    function gestisciDomanda(domanda) {
-      // Qui in futuro potrai costruire la risposta in base a `domanda`
-      return "todo";
-    }
+const gifList = [
+  "gif/confuso.gif",
+  "gif/risata.gif",
+  "gif/applauso.gif"
+];
+
+function gestisciDomanda(domanda) {
+  // Esempio provvisorio: risponde con una GIF casuale
+  const randomGif = gifList[Math.floor(Math.random() * gifList.length)];
+  return {
+    type: "gif",
+    src: randomGif,
+    alt: "Reazione del bot"
+  };
+}
+
+function appendMessage(payload, sender) {
+  const bubble = document.createElement("div");
+  bubble.className = `message ${sender}`;
+
+  // Compatibilità se in qualche punto passi ancora una semplice stringa
+  if (typeof payload === "string") {
+    bubble.textContent = payload;
+  } else if (payload.type === "gif") {
+    const img = document.createElement("img");
+    img.src = payload.src;
+    img.alt = payload.alt || "GIF";
+    img.className = "chat-gif"; // utile per dimensionarla con il CSS
+    bubble.appendChild(img);
+  } else {
+    bubble.textContent = payload.content ?? "";
+  }
+
+  chatContainer.appendChild(bubble);
+  chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
 
     chatForm.addEventListener("submit", (event) => {
       event.preventDefault();
