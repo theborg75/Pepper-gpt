@@ -249,28 +249,6 @@ function createThinkingElement() {
 
     const THINKING_DELAY_MS = 2000; // 2 seconds
 
-    chatForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const domanda = questionInput.value.trim();
-      if (!domanda) return;
-
-      // Mostra la domanda nella chat
-      appendMessage(domanda, "user");
-
-      // Svuota la casella di testo
-      questionInput.value = "";
-
-      // Mostra subito l'indicatore "sto pensando"
-      const thinkingBubble = createThinkingElement();
-
-      // Dopo il ritardo, calcola la risposta e sostituisce il bubble di attesa
-      setTimeout(() => {
-        const risposta = gestisciDomanda(domanda);
-        thinkingBubble.remove();
-        appendMessage(risposta, "assistant");
-      }, THINKING_DELAY_MS);
-    });
-
 
 const gifList = [
   "gif/becchini.gif",
@@ -330,10 +308,6 @@ function inviaRisposte(risposte, sender = "bot", delayMs = 600) {
   });
 }
 
-// Uso:
-const risposte = gestisciDomanda(domanda);
-inviaRisposte(risposte, "bot", 700);
-
     
 function appendMessage(payload, sender) {
   const bubble = document.createElement("div");
@@ -356,7 +330,6 @@ function appendMessage(payload, sender) {
   chatContainer.scrollTop = chatContainer.scrollHeight;
 }
 
-
     chatForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const domanda = questionInput.value.trim();
@@ -368,10 +341,18 @@ function appendMessage(payload, sender) {
       // Svuota la casella di testo
       questionInput.value = "";
 
-      // Passa la domanda alla funzione e mostra la risposta
-      const risposte = gestisciDomanda(domanda);
+      // Mostra subito l'indicatore "sto pensando"
+      const thinkingBubble = createThinkingElement();
+
+      // Dopo il ritardo, calcola la risposta e sostituisce il bubble di attesa
+      setTimeout(() => {
+        const risposte = gestisciDomanda(domanda);
+        thinkingBubble.remove();
        inviaRisposte(risposte, "bot", 600);
+        
+      }, THINKING_DELAY_MS);
     });
+
   </script>
 </body>
 
