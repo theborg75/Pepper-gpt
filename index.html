@@ -247,7 +247,7 @@ function createThinkingElement() {
       return bubble;
 }
 
-    const THINKING_DELAY_MS = 2000; // 2 seconds
+    const THINKING_DELAY_MS = 1200; // 2 seconds
 
 
 const gifList = [
@@ -300,7 +300,7 @@ function gestisciDomanda(domanda) {
 caricaDatabase();
 
 
-function inviaRisposte(risposte, sender = "bot", delayMs = 600) {
+function inviaRisposte(risposte, sender = "assistant", delayMs = 600) {
   risposte.forEach((msg, index) => {
     setTimeout(() => {
       appendMessage(msg, sender);
