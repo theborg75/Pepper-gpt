@@ -348,7 +348,7 @@ function appendMessage(payload, sender) {
       setTimeout(() => {
         const risposte = gestisciDomanda(domanda);
         thinkingBubble.remove();
-       inviaRisposte(risposte, "bot", 600);
+       inviaRisposte(risposte, "assistant", 600);
         
       }, THINKING_DELAY_MS);
     });
