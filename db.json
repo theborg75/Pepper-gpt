@@ -69,7 +69,12 @@
           { "type": "text", "content": "E'noto come gli Incas siano scomparsi" },
           { "type": "text", "content": "Perchè avevan cagato il cazzo a tutti col flauto traverso" },
           { "type": "gif", "src": "gif/inca.gif", "alt": "Inca" }
+        ],
+        [
+          { "type": "text", "content": "Che poi, Gazebo è una ciofeca" },
+          { "type": "text", "content": "Quasi come Mike Francis" }
         ]
+
       ]
     },
     {
@@ -99,6 +104,26 @@
       ]
     },
     {
+      "paroleChiave": ["culo", "sedere", "ass","chiappe"],
+      "risposte": [
+        [
+          { "type": "text", "content": "Questo mi fa venire in mente" },
+          { "type": "text", "content": "la prima legge di Gay-Lussac:" },
+          { "type": "text", "content": "Cazzo in culo fa ciac-ciac" }
+        ],
+        [
+          { "type": "text", "content": "Eh..." },
+          { "type": "text", "content": "il culo è una delle poche cose sane che ho" },
+          { "type": "gif", "src": "gif/culo.gif", "alt": "culo" }
+        ],
+        [
+          { "type": "text", "content": "che poi, per stare in tema" },
+          { "type": "text", "content": "sei inutile come il buco del culo dei cavalli a dondolo" },
+          { "type": "gif", "src": "gif/culo.gif", "alt": "culo" }
+        ]
+      ]
+    },
+    {
       "paroleChiave": ["amore", "consigli", "natura"],
       "risposte": [
         [
@@ -118,7 +143,7 @@
     [
       { "type": "text", "content": "Tarapia tapioco" },
       { "type": "text", "content": "Come se fosse antani" },
-      { "type": "text", "content": "Cazzo hai detto???" }
+      { "type": "text", "content": "Con scapppellamento a destra" }
 
     ]
   ]
