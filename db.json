@@ -2,8 +2,7 @@
   "saluti": {
     "mattina": [
       [
-        { "type": "text", "content": "Buongiorno! Caffè già preso?" },
-        { "type": "gif", "src": "gif/buongiorno.gif", "alt": "Buongiorno" }
+        { "type": "text", "content": "Già al mattino ci vedo poco, ci manchi tu" }
       ]
     ],
     "pomeriggio": [
@@ -13,8 +12,7 @@
     ],
     "sera": [
       [
-        { "type": "text", "content": "Buonasera! Modalità relax attivata?" },
-        { "type": "gif", "src": "gif/sera.gif", "alt": "Buonasera" }
+        { "type": "text", "content": "Invece di essere qui potremmo essere a un concerto, brutto canazzo! Che vuoi?" }
       ]
     ],
     "notte": [
@@ -25,7 +23,7 @@
     ],
     "generici": [
       [
-        { "type": "text", "content": "Ehi, bentornato! Scrivi pure qualcosa." }
+        { "type": "text", "content": "Rieccovi, maledetti canazzi" }
       ]
     ]
   },
@@ -141,10 +139,9 @@
       { "type": "gif", "src": "gif/topocaz.gif", "alt": "Confuso" }
     ],
     [
-      { "type": "text", "content": "Tarapia tapioco" },
-      { "type": "text", "content": "Come se fosse antani" },
-      { "type": "text", "content": "Con scapppellamento a destra" }
-
+      { "type": "text", "content": "non ho capito cosa mi stai dicendo" },
+      { "type": "text", "content": "ma in ogni caso" },
+      { "type": "gif", "src": "gif/vastita.gif", "alt": "vastita" }
     ]
   ]
 }
