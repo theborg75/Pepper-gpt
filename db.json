@@ -8,7 +8,7 @@
     ],
     "pomeriggio": [
       [
-        { "type": "text", "content": "Buon pomeriggio! Come va la giornata?" }
+        { "type": "text", "content": "Rieccovi, maledetti canazzi" }
       ]
     ],
     "sera": [
@@ -34,21 +34,67 @@
       "paroleChiave": ["ciao", "buongiorno", "ehi"],
       "risposte": [
         [
-          { "type": "text", "content": "Ehi! Tutto bene?" },
+          { "type": "text", "content": "Ciao a te, ti stavo pensando" },
           { "type": "gif", "src": "gif/doraemon.gif", "alt": "Saluto" }
         ],
         [
-          { "type": "text", "content": "Ciao! Che si dice?" }
+          { "type": "text", "content": "Ma ammazzatevi tu e chi saluta" },
+          { "type": "gif", "src": "gif/becchini.gif", "alt": "Ammazzatevi" }
         ]
       ]
     },
     {
-      "paroleChiave": ["caffe", "caffè", "pausa"],
+      "paroleChiave": ["feste", "natale", "auguri"],
       "risposte": [
         [
-          { "type": "text", "content": "Hai detto caffè?!" },
-          { "type": "text", "content": "Mi hai già conquistato." },
-          { "type": "gif", "src": "gif/becchini.gif", "alt": "Caffè" }
+          { "type": "text", "content": "A proposito di feste" },
+          { "type": "text", "content": "Ammazzatevi sotto il vischio" },
+          { "type": "gif", "src": "gif/becchini.gif", "alt": "Ammazzatevi" }
+        ]
+      ]
+    },
+    {
+      "paroleChiave": ["religione", "buddismo", "budda", "buddha"],
+      "risposte": [
+        [
+          { "type": "text", "content": "Per la gioia di Baggio, ne ho anche per quel budego di Buddha" }
+        ]
+      ]
+    },
+    {
+      "paroleChiave": ["musica", "rock", "flauto", "canzoni"],
+      "risposte": [
+        [
+          { "type": "text", "content": "Tra parentesi..." },
+          { "type": "text", "content": "E'noto come gli Incas siano scomparsi" },
+          { "type": "text", "content": "Perchè avevan cagato il cazzo a tutti col flauto traverso" },
+          { "type": "gif", "src": "gif/inca.gif", "alt": "Inca" }
+        ]
+      ]
+    },
+    {
+      "paroleChiave": ["moda", "palle", "trend","depilazione"],
+      "risposte": [
+        [
+          { "type": "text", "content": "A proposito di moda e trend" },
+          { "type": "text", "content": "Sono sempre piu orientato verso le palle pelose" },
+          { "type": "gif", "src": "gif/nuts.gif", "alt": "nuts" }
+        ]
+      ]
+    },
+    {
+      "paroleChiave": ["dolci", "canditi", "panettone","pandoro","pandolce"],
+      "risposte": [
+        [
+          { "type": "text", "content": "Parlando di dolci..." },
+          { "type": "text", "content": "Ammazzatevi coi canditi" },
+          { "type": "gif", "src": "gif/becchini.gif", "alt": "Ammazzatevi" }
+        ],
+        [
+          { "type": "text", "content": "Parlando di dolci..." },
+          { "type": "text", "content": "Ricorda, pandolce BASSO" },
+          { "type": "gif", "src": "gif/culo.gif", "alt": "culo" },
+          { "type": "text", "content": "Il resto può darmi una facciata nel culo" }
         ]
       ]
     },
@@ -58,7 +104,7 @@
         [
           { "type": "text", "content": "A proposito, un elegante consiglio di amore" },
           { "type": "text", "content": "Direttamente dalle meraviglie della natura" },
-          { "type": "gif", "src": "gif/ippo.gif", "ippo": "Caffè" }
+          { "type": "gif", "src": "gif/ippo.gif", "alt: "ippo" }
         ]
       ]
     }
@@ -70,7 +116,10 @@
       { "type": "gif", "src": "gif/topocaz.gif", "alt": "Confuso" }
     ],
     [
-      { "type": "text", "content": "Mmm... riprova con altre parole!" }
+      { "type": "text", "content": "Tarapia tapioco" },
+      { "type": "text", "content": "Come se fosse antani" },
+      { "type": "text", "content": "Cazzo hai detto???" }
+
     ]
   ]
 }
