@@ -104,7 +104,7 @@
         [
           { "type": "text", "content": "A proposito, un elegante consiglio di amore" },
           { "type": "text", "content": "Direttamente dalle meraviglie della natura" },
-          { "type": "gif", "src": "gif/ippo.gif", "alt: "ippo" }
+          { "type": "gif", "src": "gif/ippo.gif", "alt": "ippo" }
         ]
       ]
     }
