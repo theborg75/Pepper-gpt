@@ -257,11 +257,10 @@ const gifList = [
 ];
 
 let db = { regole: [], fallback: [] };
-
-// Carica db.json all'avvio
-async function caricaDatabase() {
+  async function caricaDatabase() {
   try {
-    const response = await fetch("db.json");
+    const url = `db.json?v=${Date.now()}`;
+    const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`Errore HTTP: ${response.status}`);
     }
@@ -271,6 +270,8 @@ async function caricaDatabase() {
   }
 }
 
+
+    
 function scegliCasuale(lista) {
   return lista[Math.floor(Math.random() * lista.length)];
 }
