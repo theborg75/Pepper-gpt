@@ -86,6 +86,16 @@
       ]
     },
     {
+      "paroleChiave": ["avengers", "marvel", "supereroi","doom","thor"],
+      "risposte": [
+        [
+          { "type": "text", "content": "Ma sempre sta zozzeria di supereroi" },
+          { "type": "text", "content": "Dio vi mandi pani pesce e lische nella gola" },
+          { "type": "text", "content": "A voi, gli avengers e gli spoiler" }
+        ]
+      ]
+    },
+    {
       "paroleChiave": ["circo", "clown", "pagliaccio","sbirulino","sandra","mondaini"],
       "risposte": [
         [
