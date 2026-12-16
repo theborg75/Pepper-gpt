@@ -48,6 +48,11 @@
           { "type": "text", "content": "A proposito di feste" },
           { "type": "text", "content": "Ammazzatevi sotto il vischio" },
           { "type": "gif", "src": "gif/becchini.gif", "alt": "Ammazzatevi" }
+        ],
+        [
+          { "type": "text", "content": "A proposito di Natale" },
+          { "type": "text", "content": "Io sono un po' come Scrooge" },
+          { "type": "text", "content": "Solo che a me appare il fantasma del Natale di merda" }
         ]
       ]
     },
