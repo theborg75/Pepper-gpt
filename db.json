@@ -86,6 +86,16 @@
       ]
     },
     {
+      "paroleChiave": ["circo", "clown", "pagliaccio","sbirulino","sandra","mondaini"],
+      "risposte": [
+        [
+          { "type": "text", "content": "Che poi a dirla tutta" },
+          { "type": "text", "content": "A me Sbirulino stava abbastanza sul cazzo" },
+          { "type": "gif", "src": "gif/sbirulino.gif", "alt": "clown" }
+        ]
+      ]
+    },
+    {
       "paroleChiave": ["dolci", "canditi", "panettone","pandoro","pandolce"],
       "risposte": [
         [
